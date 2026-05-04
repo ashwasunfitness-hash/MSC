@@ -1,0 +1,78 @@
+{
+  "project_name": "My Strength Coach",
+  "theme": "dark",
+  "archetype": "Performance Pro with Organic Emerald",
+  "colors": {
+    "background": "#050505",
+    "surface": "#111111",
+    "surface_elevated": "#1A1A1A",
+    "border": "#222222",
+    "border_highlight": "rgba(34, 197, 94, 0.3)",
+    "primary_accent": "#22C55E",
+    "primary_hover": "#4ADE80",
+    "primary_muted": "rgba(34, 197, 94, 0.15)",
+    "text_main": "#FFFFFF",
+    "text_muted": "#A3A3A3",
+    "success": "#10B981",
+    "warning": "#F59E0B",
+    "danger": "#EF4444"
+  },
+  "typography": {
+    "heading_font": "Bebas Neue",
+    "body_font": "Manrope",
+    "heading_strategy": "Uppercase, tight tracking (tracking-tight), athletic and powerful aesthetic. Max H1 is text-6xl. DO NOT use generic fonts like Inter or Roboto for headings.",
+    "body_strategy": "Clean, geometric sans for optimal legibility in data tables, instructions, and forms. Use text-base to text-lg."
+  },
+  "spacing_and_layout": {
+    "philosophy": "Generous spacing. Mobile-first responsive grids. Tension through asymmetry on marketing/landing, strict precision for the AI tables.",
+    "form_pattern": "Bento-style or full-width step cards with progress indicators. Focus states must have high contrast (focus:ring-1 focus:ring-green-500).",
+    "table_pattern": "The 'Control Room' Grid for workout plans. 1px border on cells, dense but breathable (p-4). Alternate row colors using even:bg-white/5. Mobile: allow horizontal scrolling or transform to card-list."
+  },
+  "components": {
+    "buttons": "Flat, sharp corners (rounded-sm or rounded-none). Primary CTA: bg-green-500 text-black font-bold hover:bg-green-400 hover:-translate-y-0.5 transition-transform.",
+    "cards": "Avoid default Shadcn card look. Use pure HTML/Tailwind divs with border-border, bg-surface, and subtle 1px inner stroke.",
+    "inputs": "Shadcn input customized: border-border bg-transparent focus-visible:ring-1 focus-visible:ring-green-500 focus-visible:border-green-500.",
+    "tables": "Shadcn table customized for dark mode. High contrast headers. Crisp 1px borders."
+  },
+  "visual_enhancers": {
+    "textures": "Apply a subtle CSS grain/noise overlay on the body to eliminate 'digital flatness' and make it feel cinematic.",
+    "glassmorphism": "Only use for sticky navigation or overlays (bg-black/70 backdrop-blur-xl border-b border-white/10).",
+    "micro_interactions": "Hover states on all interactive elements. Buttons lift slightly. Inputs glow slightly green."
+  },
+  "image_urls": [
+    {
+      "url": "https://images.unsplash.com/photo-1754475118668-64ac3f3b2559?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MTN8MHwxfHNlYXJjaHwzfHxmaXRuZXNzJTIwZ3ltJTIwZGFyayUyMGxpZ2h0aW5nfGVufDB8fHx8MTc3NzkwODM3Mnww&ixlib=rb-4.1.0&q=85",
+      "description": "Muscular bodybuilder in dark lighting.",
+      "category": "hero_background",
+      "usage": "Use as full-bleed background in the Hero section with a heavy dark overlay (bg-black/60) so the white and green text pops."
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1686663510095-438c1ee15c38?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njd8MHwxfHNlYXJjaHwyfHxwbGFudCUyMGxlYXZlcyUyMGRhcmslMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc3NzkwODM3Mnww&ixlib=rb-4.1.0&q=85",
+      "description": "Close up of plant with green leaves in dark setting.",
+      "category": "plant_based_accent",
+      "usage": "Use in the 'Powered by Plants' quote section or as a subtle side-image."
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1734630341082-0fec0e10126c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MTN8MHwxfHNlYXJjaHwyfHxmaXRuZXNzJTIwZ3ltJTIwZGFyayUyMGxpZ2h0aW5nfGVufDB8fHx8MTc3NzkwODM3Mnww&ixlib=rb-4.1.0&q=85",
+      "description": "Row of dumbbells in a dark gym setting.",
+      "category": "equipment_texture",
+      "usage": "Use as a background for the plan history or fitness goals section with heavy opacity (opacity-20)."
+    }
+  ],
+  "accessibility": {
+    "contrast": "Ensure pleasant green text (#22C55E or #4ADE80) on black background meets readability standards. Use bold weights for green text to enhance legibility.",
+    "testing": "All interactive and key informational elements MUST include a data-testid attribute (e.g., data-testid='generate-plan-btn')."
+  },
+  "instructions_to_main_agent": [
+    "Install Bebas Neue and Manrope fonts from Google Fonts via CSS @import in index.css.",
+    "Configure tailwind.config.js to set font-sans to Manrope and font-heading to Bebas Neue.",
+    "Build the multi-step intake form using custom state management or react-hook-form, avoiding generic SaaS aesthetics. Style with sharp borders and green accent focus rings.",
+    "Implement the 'Safety Notice Banner' specifically checking for medical conditions. Use a high-contrast amber/yellow banner.",
+    "The AI workout tables (Warm-up, Main Workout, Cool-down) MUST be rendered as highly readable grids/tables. If screen is narrow, use an overflow-x-auto wrapper or stack them cleanly.",
+    "Add the Dr. Ashu quote prominently at the end of the AI response: 'Consistency over intensity. Strength through discipline. Powered by plants.' Format as a stylized blockquote.",
+    "Use lucide-react for iconography (Dumbbell, Leaf, Activity, CheckCircle, Download, FileText).",
+    "Implement functional download placeholders (PDF/PNG buttons) for the final workout plan.",
+    "Maintain the hybrid_fullstack approach: the app MUST feel like a native mobile app on small screens (generous tap targets, sticky bottom CTAs).",
+    "Keep background strictly dark (#050505) and prioritize 'pleasant attractive green' for active states, headers, and highlights."
+  ]
+}
