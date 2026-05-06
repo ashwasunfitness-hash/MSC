@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams, Link } from "react-router-dom";
 import { toast } from "sonner";
-import { Loader2, Download, FileText, Image as ImageIcon, RefreshCcw, AlertTriangle, ShieldAlert, Leaf } from "lucide-react";
+import { Loader2, FileText, RefreshCcw, Leaf } from "lucide-react";
 import { getPlan } from "@/lib/api";
 import PlanView from "@/components/PlanView";
+import CoachCTA from "@/components/CoachCTA";
 
 export default function PlanResult() {
   const { planId } = useParams();
@@ -97,16 +98,7 @@ export default function PlanResult() {
             className="btn-ghost inline-flex items-center gap-2 text-sm"
           >
             {downloading === "pdf" ? <Loader2 size={15} className="animate-spin" /> : <FileText size={15} />}
-            PDF
-          </button>
-          <button
-            data-testid="download-png-btn"
-            onClick={downloadPng}
-            disabled={downloading !== null}
-            className="btn-ghost inline-flex items-center gap-2 text-sm"
-          >
-            {downloading === "png" ? <Loader2 size={15} className="animate-spin" /> : <ImageIcon size={15} />}
-            PNG
+            Download PDF
           </button>
           <button
             data-testid="new-plan-btn"
@@ -121,6 +113,8 @@ export default function PlanResult() {
       <div ref={planRef} className="bg-[#050505] p-1">
         <PlanView plan={plan} />
       </div>
+
+      <CoachCTA />
     </main>
   );
 }

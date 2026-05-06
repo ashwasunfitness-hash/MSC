@@ -15,7 +15,7 @@ export default function Header() {
           </div>
           <div className="leading-tight">
             <div className="font-heading text-xl tracking-wide">MY STRENGTH COACH</div>
-            <div className="text-[10px] uppercase tracking-[0.2em] text-green-400/80">Powered by plants</div>
+            <div className="text-[10px] uppercase tracking-[0.2em] text-green-400/80">Built by Dr. Ashu</div>
           </div>
         </Link>
         <nav className="flex items-center gap-1 sm:gap-2">

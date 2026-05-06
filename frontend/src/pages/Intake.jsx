@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
-import { Loader2, ArrowLeft, ArrowRight, AlertTriangle } from "lucide-react";
+import { Loader2, ArrowLeft, ArrowRight, AlertTriangle, Zap } from "lucide-react";
 import { generatePlan, getSessionId } from "@/lib/api";
 
 const GOALS = ["Build Muscle", "Lose Fat", "Endurance", "Flexibility", "General Fitness", "Rehabilitation"];
@@ -125,7 +125,7 @@ export default function Intake() {
           {submitting ? (
             <><Loader2 size={16} className="animate-spin" /> Generating…</>
           ) : step === totalSteps - 1 ? (
-            <>Generate Plan <ArrowRight size={16} /></>
+            <>Start Training <Zap size={16} /></>
           ) : (
             <>Continue <ArrowRight size={16} /></>
           )}
@@ -273,13 +273,30 @@ function Step3({ data, set, toggle }) {
 }
 
 function Step4({ data, set }) {
+  const isNone = data.medical_conditions.trim().toLowerCase() === "none";
   return (
     <div className="space-y-5">
-      <h2 className="font-heading text-3xl sm:text-4xl">SAFETY FIRST</h2>
+      <h2 className="font-heading text-3xl sm:text-4xl">HEALTH &amp; SAFETY</h2>
       <div className="flex items-start gap-2 border border-amber-500/30 bg-amber-500/5 p-3 text-sm text-amber-200/90">
         <AlertTriangle size={16} className="mt-0.5 shrink-0" />
-        <p>Mention any injury or medical condition (knee pain, back pain, BP, post-pregnancy, hernia, surgery, etc.). Type <span className="text-amber-300 font-semibold">none</span> if you have nothing to share.</p>
+        <p>Mention any injury or medical condition (knee pain, back pain, BP, post-pregnancy, hernia, surgery, etc.), or tap the button below if you have none.</p>
       </div>
+
+      <button
+        type="button"
+        data-testid="btn-none-all-good"
+        onClick={() => set("medical_conditions", "none")}
+        className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-sm border transition-all font-semibold text-sm ${
+          isNone
+            ? "bg-green-500 text-black border-green-500 shadow-[0_0_25px_rgba(34,197,94,0.45)]"
+            : "border-green-500/40 text-green-300 hover:bg-green-500/10 hover:border-green-500"
+        }`}
+      >
+        {isNone ? "✓ " : ""}None — all good
+      </button>
+
+      <div className="text-xs uppercase tracking-[0.18em] text-white/40">Or describe below</div>
+
       <Field label="Medical conditions / injuries" testid="field-medical">
         <textarea
           data-testid="input-medical"
@@ -287,7 +304,7 @@ function Step4({ data, set }) {
           className={inputCls}
           value={data.medical_conditions}
           onChange={(e) => set("medical_conditions", e.target.value)}
-          placeholder="e.g. Mild lower back pain, hypertension — or 'none'"
+          placeholder="e.g. Mild lower back pain, hypertension"
         />
       </Field>
     </div>

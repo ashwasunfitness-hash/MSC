@@ -1,95 +1,137 @@
 import { Link } from "react-router-dom";
-import { Dumbbell, Leaf, ShieldCheck, Clock, ArrowRight, Sparkles } from "lucide-react";
+import { Dumbbell, Zap, ShieldCheck, Clock, ArrowRight, Flame, Sparkles } from "lucide-react";
 
-const features = [
-  { icon: Dumbbell, title: "Personalized", text: "Plans tuned to your goal, level & equipment." },
-  { icon: Clock, title: "Time-efficient", text: "From 10-min HIIT to full 60-min sessions." },
-  { icon: ShieldCheck, title: "Injury-aware", text: "Modifications for back pain, BP, post-pregnancy & more." },
-  { icon: Leaf, title: "Plant-powered", text: "Built on Dr. Ashu's philosophy: consistency over intensity." },
-];
+const PILLS = ["Weight Loss", "Muscle Gain", "Fat Loss", "Mobility", "Real-World Strength"];
 
 export default function Landing() {
   return (
-    <main data-testid="landing-page" className="relative">
-      {/* HERO */}
-      <section className="relative overflow-hidden">
-        <div
-          aria-hidden
-          className="absolute inset-0 -z-10 opacity-30"
-          style={{
-            backgroundImage:
-              "url(https://images.unsplash.com/photo-1754475118668-64ac3f3b2559?crop=entropy&cs=srgb&fm=jpg&q=85&w=1600)",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
-        />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-black/70 via-black/85 to-black" />
+    <main data-testid="landing-page" className="relative overflow-hidden">
+      {/* Animated background glow */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-40 -right-40 h-[480px] w-[480px] rounded-full bg-green-500/20 blur-[120px]"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute top-1/2 -left-40 h-[420px] w-[420px] rounded-full bg-green-400/10 blur-[120px]"
+      />
 
-        <div className="mx-auto max-w-6xl px-5 sm:px-6 pt-14 sm:pt-24 pb-16 sm:pb-24">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-green-500/30 bg-green-500/5 text-green-400 text-xs uppercase tracking-[0.2em]">
-            <Sparkles size={12} /> Fit India Movement · Dr. Ashu
+      <section className="relative">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6 pt-14 sm:pt-20 pb-10 sm:pb-16">
+          {/* Micro social-proof badge */}
+          <div
+            data-testid="hero-badge"
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-green-500/40 bg-green-500/10 text-green-300 text-[11px] uppercase tracking-[0.22em] shadow-[0_0_24px_rgba(34,197,94,0.25)]"
+          >
+            <Flame size={12} /> 1,200+ workouts generated
           </div>
 
-          <h1 className="mt-6 font-heading text-5xl sm:text-7xl lg:text-8xl leading-[0.9] tracking-tight">
-            BUILD STRENGTH.<br />
-            <span className="text-green-400">POWERED BY PLANTS.</span>
+          {/* Hero headline */}
+          <h1
+            data-testid="hero-headline"
+            className="mt-6 font-heading text-5xl sm:text-7xl lg:text-8xl leading-[0.9] tracking-tight"
+            style={{
+              textShadow:
+                "0 0 1px rgba(74,222,128,0.15), 0 0 40px rgba(34,197,94,0.15)",
+            }}
+          >
+            THE FUTURE <br className="sm:hidden" /> OF FITNESS <br />
+            <span
+              className="text-green-400"
+              style={{ textShadow: "0 0 30px rgba(74,222,128,0.45)" }}
+            >
+              IS HERE.
+            </span>
           </h1>
 
-          <p className="mt-6 max-w-2xl text-base sm:text-lg text-white/70">
-            India's first plant-based bodybuilder Dr. Ashu trained an AI coach to design{" "}
-            <span className="text-white">safe, science-based workouts</span> in seconds — for
-            beginners, busy professionals, and athletes alike.
+          <p className="mt-6 max-w-xl text-base sm:text-lg text-white/70">
+            Built for <span className="text-white">Weight loss, Muscle gain, Fat loss, Mobility,</span> and{" "}
+            <span className="text-white">Real-world strength</span>.
+          </p>
+          <p className="mt-2 text-sm sm:text-base text-white/55">
+            🔥 1,200+ workouts generated just for you, powered by Dr. Ashu 🌱
           </p>
 
+          {/* Floating feature pills */}
+          <div className="mt-6 flex flex-wrap gap-2" data-testid="feature-pills">
+            {PILLS.map((p, i) => (
+              <span
+                key={p}
+                className="px-3 py-1.5 text-xs rounded-full border border-white/10 bg-white/[0.03] text-white/80 hover:border-green-500/50 hover:text-green-300 transition-colors"
+                style={{ animation: `fade-up 0.6s ease-out ${i * 80}ms both` }}
+              >
+                {p}
+              </span>
+            ))}
+          </div>
+
+          {/* CTA */}
           <div className="mt-8 flex flex-col sm:flex-row gap-3">
             <Link
               to="/intake"
               data-testid="get-started-btn"
-              className="btn-primary inline-flex items-center justify-center gap-2 group"
+              className="group relative inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-sm bg-green-500 text-black font-bold transition-transform hover:-translate-y-0.5"
+              style={{
+                boxShadow:
+                  "0 0 0 1px rgba(74,222,128,0.6), 0 0 35px rgba(34,197,94,0.55), 0 0 80px rgba(34,197,94,0.25)",
+              }}
             >
-              Generate my plan
-              <ArrowRight size={18} className="transition-transform group-hover:translate-x-0.5" />
-            </Link>
-            <Link to="/history" data-testid="see-history-btn" className="btn-ghost inline-flex items-center justify-center">
-              See my history
+              Start Training <Zap size={18} className="transition-transform group-hover:rotate-12" />
             </Link>
           </div>
 
-          <blockquote className="mt-12 max-w-xl border-l-2 border-green-500 pl-4 text-white/80 italic">
-            "Consistency over intensity. Strength through discipline. Powered by plants."
-            <div className="not-italic mt-2 text-xs uppercase tracking-[0.2em] text-green-400/80">— Dr. Ashu</div>
+          {/* Quote */}
+          <blockquote className="mt-14 max-w-xl border-l-2 border-green-500 pl-4 text-white/85 italic">
+            "The 3D effect — Determination, Discipline &amp; Dedication can move mountains 💪🏽"
+            <div className="not-italic mt-2 text-xs uppercase tracking-[0.22em] text-green-400/80">— Dr. Ashu</div>
           </blockquote>
         </div>
       </section>
 
-      {/* FEATURES */}
+      {/* Feature cards */}
       <section className="mx-auto max-w-6xl px-5 sm:px-6 pb-20">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          {features.map((f, i) => (
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          {[
+            { icon: Dumbbell, title: "Personal", text: "Tuned to your goal, level & equipment." },
+            { icon: Clock, title: "Fast", text: "10-min HIIT or 60-min full sessions." },
+            { icon: ShieldCheck, title: "Safe", text: "Injury-aware, science-backed." },
+            { icon: Sparkles, title: "Premium", text: "Crafted by Dr. Ashu himself." },
+          ].map((f, i) => (
             <div
               key={f.title}
               data-testid={`feature-card-${i}`}
-              className="grain border border-white/10 bg-[#0c0c0c] p-5 hover:border-green-500/40 transition-colors"
+              className="grain border border-white/10 bg-[#0c0c0c]/80 p-5 hover:border-green-500/40 transition-colors"
             >
               <f.icon className="text-green-400" size={20} />
-              <div className="mt-4 font-heading text-2xl tracking-wide">{f.title}</div>
-              <p className="mt-1 text-sm text-white/60">{f.text}</p>
+              <div className="mt-3 font-heading text-2xl tracking-wide">{f.title}</div>
+              <p className="mt-1 text-[13px] text-white/55 leading-snug">{f.text}</p>
             </div>
           ))}
         </div>
 
-        <div className="mt-12 border border-green-500/20 bg-gradient-to-br from-green-500/5 to-transparent p-6 sm:p-8">
-          <div className="font-heading text-3xl sm:text-4xl">READY IN UNDER A MINUTE.</div>
-          <p className="mt-2 text-white/70 text-sm sm:text-base">
-            Tell us your goal, time, and any injuries. We do the rest.
-          </p>
-          <Link
-            to="/intake"
-            data-testid="cta-bottom-btn"
-            className="btn-primary mt-5 inline-flex items-center gap-2"
-          >
-            Start now <ArrowRight size={18} />
-          </Link>
+        <div
+          className="mt-12 relative overflow-hidden border border-green-500/25 bg-gradient-to-br from-green-500/10 to-transparent p-6 sm:p-8"
+        >
+          <div
+            aria-hidden
+            className="absolute -top-20 -right-20 h-60 w-60 rounded-full bg-green-500/20 blur-3xl"
+          />
+          <div className="relative">
+            <div className="font-heading text-3xl sm:text-4xl">READY IN UNDER A MINUTE.</div>
+            <p className="mt-2 text-white/70 text-sm sm:text-base">
+              Tell us your goal, time & injuries. We do the rest.
+            </p>
+            <Link
+              to="/intake"
+              data-testid="cta-bottom-btn"
+              className="mt-5 inline-flex items-center gap-2 px-6 py-3 rounded-sm bg-green-500 text-black font-bold hover:-translate-y-0.5 transition-transform"
+              style={{
+                boxShadow: "0 0 25px rgba(34,197,94,0.45)",
+              }}
+            >
+              Start Training <Zap size={16} />
+            </Link>
+          </div>
         </div>
       </section>
     </main>

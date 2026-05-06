@@ -106,10 +106,14 @@ export default function PlanView({ plan }) {
         <div className="border-l-2 border-green-500 pl-4">
           <p className="text-white/85 italic leading-relaxed">{closing_note}</p>
           <div className="mt-3 flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-green-400/80">
-            <Leaf size={12} /> Powered by plants — Dr. Ashu
+            <Leaf size={12} /> Dr. Ashu
           </div>
         </div>
-        <p className="mt-6 text-[11px] uppercase tracking-[0.18em] text-white/40">{disclaimer}</p>
+        <div className="mt-6 border-t border-white/10 pt-4">
+          <p className="text-xs sm:text-sm text-white/55 leading-relaxed" data-testid="plan-disclaimer">
+            {disclaimer}
+          </p>
+        </div>
       </section>
     </article>
   );
