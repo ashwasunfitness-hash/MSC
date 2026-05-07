@@ -71,7 +71,7 @@ export default function PlanView({ plan }) {
       <section className="p-5 sm:p-8 border-b border-white/10">
         <SectionTitle>Main Workout</SectionTitle>
         <Table
-          headers={["Exercise", "Muscle", "Sets", "Reps", "Tempo", "Rest", "How To"]}
+          headers={["Exercise", "Muscle", "Sets", "Reps", "Rest", "How To"]}
           testid="main-workout-table"
         >
           {main_workout.map((w, i) => (
@@ -80,7 +80,6 @@ export default function PlanView({ plan }) {
               <Td className="text-white/60">{w.muscle_group}</Td>
               <Td className="text-green-400">{w.sets}</Td>
               <Td className="text-green-400">{w.reps}</Td>
-              <Td className="text-white/70">{w.tempo}</Td>
               <Td className="text-white/70 whitespace-nowrap">{w.rest}</Td>
               <Td className="text-white/70 min-w-[180px]">{w.how_to}</Td>
             </tr>

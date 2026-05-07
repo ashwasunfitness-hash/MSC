@@ -81,6 +81,13 @@ body {
 /* Selection */
 ::selection { background: #22c55e; color: #000; }
 
+/* Hide placeholder on focus for premium UX */
+input:focus::placeholder,
+textarea:focus::placeholder {
+  color: transparent;
+  transition: color 0.15s ease;
+}
+
 /* Reusable */
 .btn-primary {
   background: #22c55e;

@@ -1,8 +1,6 @@
 import { Link } from "react-router-dom";
 import { Dumbbell, Zap, ShieldCheck, Clock, ArrowRight, Flame, Sparkles } from "lucide-react";
 
-const PILLS = ["Weight Loss", "Muscle Gain", "Fat Loss", "Mobility", "Real-World Strength"];
-
 export default function Landing() {
   return (
     <main data-testid="landing-page" className="relative overflow-hidden">
@@ -48,21 +46,14 @@ export default function Landing() {
             Built for <span className="text-white">Weight loss, Muscle gain, Fat loss, Mobility,</span> and{" "}
             <span className="text-white">Real-world strength</span>.
           </p>
-          <p className="mt-2 text-sm sm:text-base text-white/55">
-            🔥 1,200+ workouts generated just for you, powered by Dr. Ashu 🌱
-          </p>
 
-          {/* Floating feature pills */}
-          <div className="mt-6 flex flex-wrap gap-2" data-testid="feature-pills">
-            {PILLS.map((p, i) => (
-              <span
-                key={p}
-                className="px-3 py-1.5 text-xs rounded-full border border-white/10 bg-white/[0.03] text-white/80 hover:border-green-500/50 hover:text-green-300 transition-colors"
-                style={{ animation: `fade-up 0.6s ease-out ${i * 80}ms both` }}
-              >
-                {p}
-              </span>
-            ))}
+          {/* USP highlight */}
+          <div
+            data-testid="usp-banner"
+            className="mt-5 inline-flex items-center gap-2 rounded-sm bg-green-500 text-black font-semibold px-4 py-2.5 text-sm sm:text-base"
+            style={{ boxShadow: "0 0 30px rgba(34,197,94,0.35)" }}
+          >
+            🔥 1,200+ workouts generated just for you, powered by Dr. Ashu 🌱
           </div>
 
           {/* CTA */}
