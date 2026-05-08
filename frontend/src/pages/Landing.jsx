@@ -1,7 +1,19 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Dumbbell, Zap, ShieldCheck, Clock, ArrowRight, Flame, Sparkles } from "lucide-react";
 
 export default function Landing() {
+  const [nudge, setNudge] = useState(false);
+
+  useEffect(() => {
+    const t = setTimeout(() => {
+      setNudge(true);
+      // Reset class after animation completes so it only plays once
+      setTimeout(() => setNudge(false), 1200);
+    }, 3000);
+    return () => clearTimeout(t);
+  }, []);
+
   return (
     <main data-testid="landing-page" className="relative overflow-hidden">
       {/* Animated background glow */}
@@ -61,13 +73,13 @@ export default function Landing() {
             <Link
               to="/intake"
               data-testid="get-started-btn"
-              className="group relative inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-sm bg-green-500 text-black font-bold transition-transform hover:-translate-y-0.5"
+              className={`group relative inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-sm bg-green-500 text-black font-bold transition-all duration-500 hover:-translate-y-0.5 ${nudge ? "cta-nudge" : ""}`}
               style={{
                 boxShadow:
                   "0 0 0 1px rgba(74,222,128,0.6), 0 0 35px rgba(34,197,94,0.55), 0 0 80px rgba(34,197,94,0.25)",
               }}
             >
-              Start Training <Zap size={18} className="transition-transform group-hover:rotate-12" />
+              Start Training <Zap size={18} className={`transition-transform ${nudge ? "cta-arrow-nudge" : "group-hover:rotate-12"}`} />
             </Link>
           </div>
 

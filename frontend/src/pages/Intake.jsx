@@ -26,8 +26,7 @@ const initial = {
 
 export default function Intake() {
   const savedProfile = loadProfile();
-  const startStep = savedProfile ? 1 : 0;
-  const [step, setStep] = useState(startStep);
+  const [step, setStep] = useState(0);
   const [data, setData] = useState({ ...initial, ...(savedProfile || {}) });
   const [submitting, setSubmitting] = useState(false);
   const navigate = useNavigate();
@@ -41,9 +40,7 @@ export default function Intake() {
   }));
 
   const totalSteps = 3; // 0: Basic, 1: Experience+Setup+Goals, 2: Health
-  const displayTotal = totalSteps - startStep;
-  const displayCurrent = step - startStep + 1;
-  const progress = (displayCurrent / displayTotal) * 100;
+  const progress = ((step + 1) / totalSteps) * 100;
 
   const validateStep = () => {
     if (step === 0) {
@@ -106,7 +103,7 @@ export default function Intake() {
   return (
     <main data-testid="intake-page" className="mx-auto max-w-2xl px-5 sm:px-6 py-8 sm:py-12">
       <div className="mb-2 flex items-center justify-between text-xs uppercase tracking-[0.2em] text-white/50">
-        <span>Step {displayCurrent} of {displayTotal}</span>
+        <span>Step {step + 1} of {totalSteps}</span>
         <span className="text-green-400">{Math.round(progress)}%</span>
       </div>
       <div className="h-1 w-full bg-white/10 mb-8 overflow-hidden">
@@ -122,7 +119,7 @@ export default function Intake() {
       <div className="mt-6 flex items-center justify-between gap-3">
         <button
           data-testid="intake-back-btn"
-          onClick={() => step <= startStep ? navigate("/") : setStep(step - 1)}
+          onClick={() => step === 0 ? navigate("/") : setStep(step - 1)}
           disabled={submitting}
           className="btn-ghost inline-flex items-center gap-2 disabled:opacity-30"
         >
