@@ -1,14 +1,40 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Dumbbell, Zap, ShieldCheck, Clock, ArrowRight, Flame, Sparkles } from "lucide-react";
+import { Dumbbell, Zap, ShieldCheck, Clock, ArrowRight, Flame, Sparkles, Trophy } from "lucide-react";
+import { listPlans, getSessionId } from "@/lib/api";
+
+const focusText = (targets = []) => {
+  if (!targets.length) return "Workout";
+  return targets.slice(0, 3).join(" + ");
+};
+
+const daysAgo = (iso) => {
+  const ms = Date.now() - new Date(iso).getTime();
+  const d = Math.floor(ms / 86400000);
+  if (d <= 0) return "today";
+  if (d === 1) return "yesterday";
+  return `${d} days ago`;
+};
 
 export default function Landing() {
   const [nudge, setNudge] = useState(false);
+  const [lastPlan, setLastPlan] = useState(null);
+  const [sessionCount, setSessionCount] = useState(0);
+
+  useEffect(() => {
+    listPlans(getSessionId())
+      .then((plans) => {
+        if (plans && plans.length) {
+          setLastPlan(plans[0]);
+          setSessionCount(plans.length);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     const t = setTimeout(() => {
       setNudge(true);
-      // Reset class after animation completes so it only plays once
       setTimeout(() => setNudge(false), 1200);
     }, 3000);
     return () => clearTimeout(t);
@@ -83,9 +109,39 @@ export default function Landing() {
             </Link>
           </div>
 
+          {/* Returning-user stats */}
+          {(lastPlan || sessionCount > 0) && (
+            <div className="mt-6 flex flex-wrap gap-3" data-testid="returning-stats">
+              {sessionCount > 0 && (
+                <div
+                  data-testid="session-counter"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-sm border border-green-500/40 bg-green-500/[0.08] text-green-300"
+                >
+                  <Trophy size={15} className="text-green-400" />
+                  <span className="text-sm font-semibold tabular-nums">
+                    {sessionCount} {sessionCount === 1 ? "Session" : "Sessions"} Completed
+                  </span>
+                </div>
+              )}
+              {lastPlan && (
+                <Link
+                  to={`/plan/${lastPlan.id}`}
+                  data-testid="last-session-chip"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-sm border border-white/10 bg-white/[0.03] hover:border-green-500/40 hover:bg-green-500/[0.05] transition-colors"
+                >
+                  <Clock size={15} className="text-green-400/80" />
+                  <span className="text-sm text-white/80">
+                    <span className="text-white/55 mr-1">Last session:</span>
+                    {focusText(lastPlan.intake?.targets)} · {lastPlan.intake?.duration_minutes} mins · {daysAgo(lastPlan.created_at)}
+                  </span>
+                </Link>
+              )}
+            </div>
+          )}
+
           {/* Quote */}
           <blockquote className="mt-14 max-w-xl border-l-2 border-green-500 pl-4 text-white/85 italic">
-            "The 3D effect — Determination, Discipline &amp; Dedication can move mountains 💪🏽"
+            &ldquo;The 3D effect — Determination, Discipline &amp; Dedication can move mountains 💪🏽&rdquo;
             <div className="not-italic mt-2 text-xs uppercase tracking-[0.22em] text-green-400/80">— Dr. Ashu</div>
           </blockquote>
         </div>
