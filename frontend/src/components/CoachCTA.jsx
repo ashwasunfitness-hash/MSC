@@ -65,7 +65,7 @@ export default function CoachCTA() {
         <div className="font-heading text-2xl tracking-wide">
           Built by Dr. Ashu <Leaf className="inline text-green-400" size={18} />
         </div>
-        <div className="mt-1 text-sm text-white/60">India's Plant-Based Strength Coach</div>
+        <div className="mt-1 text-sm text-white/60">India&apos;s Plant-Based Strength Coach</div>
         <div className="mt-1 text-xs uppercase tracking-[0.22em] text-green-400/80">
           Fit India Movement
         </div>
