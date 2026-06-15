@@ -173,8 +173,21 @@ function Chip({ active, onClick, children, testid }) {
 }
 
 function StepBasics({ data, set }) {
+  const savedProfile = loadProfile();
+  const firstName = savedProfile?.name?.trim()?.split(/\s+/)[0];
   return (
     <div className="space-y-5">
+      {firstName && (
+        <div
+          data-testid="welcome-back-banner"
+          className="border border-green-500/30 bg-green-500/[0.06] px-4 py-3 rounded-sm"
+        >
+          <div className="font-heading text-xl sm:text-2xl tracking-wide">
+            Welcome back, <span className="text-green-400">{firstName}</span> 👋
+          </div>
+          <div className="text-sm text-white/65 mt-0.5">Let&apos;s build today&apos;s workout.</div>
+        </div>
+      )}
       <h2 className="font-heading text-3xl sm:text-4xl">TELL US ABOUT YOU</h2>
       <Field label="Name" testid="field-name">
         <input data-testid="input-name" className={inputCls} value={data.name} onChange={(e) => set("name", e.target.value)} placeholder="e.g. Aarav" />
@@ -218,7 +231,17 @@ function StepTraining({ data, set, toggle }) {
         </div>
       </div>
 
-      <Field label={`Workout duration: ${data.duration_minutes} min`} testid="field-duration">
+      <div>
+        <div className="flex items-center justify-between mb-2">
+          <div className="text-xs uppercase tracking-[0.18em] text-white/60">Workout duration</div>
+          <div
+            data-testid="duration-badge"
+            className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-green-500 text-black font-bold text-sm tabular-nums"
+            style={{ boxShadow: "0 0 18px rgba(34,197,94,0.45)" }}
+          >
+            {data.duration_minutes} min
+          </div>
+        </div>
         <input
           data-testid="input-duration"
           type="range" min="10" max="90" step="5"
@@ -229,7 +252,7 @@ function StepTraining({ data, set, toggle }) {
         <div className="flex justify-between text-xs text-white/40 mt-1">
           <span>10</span><span>30</span><span>60</span><span>90</span>
         </div>
-      </Field>
+      </div>
 
       <div>
         <div className="text-xs uppercase tracking-[0.18em] text-white/60 mb-2">Workout location</div>

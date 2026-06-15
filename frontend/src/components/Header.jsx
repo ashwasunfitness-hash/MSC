@@ -22,13 +22,13 @@ export default function Header() {
           <Link
             to="/history"
             data-testid="nav-history-link"
-            className={`flex items-center gap-1.5 px-3 py-2 rounded-sm text-sm border transition-colors
+            aria-label="History"
+            className={`grid place-items-center h-9 w-9 rounded-sm border transition-colors
               ${loc.pathname === "/history"
                 ? "border-green-500 text-green-400"
-                : "border-white/10 text-white/70 hover:text-green-400 hover:border-green-500/40"}`}
+                : "border-white/10 text-white/50 hover:text-green-400 hover:border-green-500/40"}`}
           >
             <HistoryIcon size={15} />
-            <span className="hidden sm:inline">History</span>
           </Link>
         </nav>
       </div>
